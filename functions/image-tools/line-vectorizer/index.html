@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="app.title">线稿矢量提取工作台</title>
+  <script type="module" crossorigin src="./assets/index-sWkgDB2Y.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-OgNYS_zQ.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Requirement 8: left vertical toolbar grouped by tool nature (title + 6 groups) -->
+    <aside id="side-bar" class="side-bar">
+      <div class="side-title" data-i18n="side.title">工具</div>
+      <div class="side-group">
+        <div class="side-group-title" data-i18n="side.group.mode">编辑模式</div>
+        <div class="side-section">
+          <button id="btn-astar" class="btn mode-btn active" data-i18n="tool.guided" data-i18n-title="tool.guided.title" title="引导寻路模式（默认开启）：左键落点吸附画线，右键/Esc 结束当前线，Delete 清空当前线；快捷键 1">引导寻路</button>
+          <button id="btn-select" class="btn mode-btn" data-i18n="tool.select" data-i18n-title="tool.select.title" title="选择编辑模式：点选边/节点（Shift 多选边/节点），X 打散节点，M 合并两边，Esc 取消选择；快捷键 2">选择编辑</button>
+          <button id="btn-width" class="btn mode-btn" data-i18n="tool.width" data-i18n-title="tool.width.title" title="宽度编辑模式（F6 局部可控变宽）：点击边选中并显示宽度手柄，拖拽手柄实时变宽/变窄（整段拖拽为一条可撤销命令），单击手柄选中后可在顶部填写 px/mm 数值，Shift+单击多选手柄后可批量设置宽度或批量自动测量，双击边插入手柄，双击手柄直接输入数值（Tab 切换 px/mm；Shift+双击删除）（Ctrl+Z 撤销），Esc 取消；快捷键 3">宽度编辑</button>
+        </div>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title" data-i18n="side.group.vector">矢量化</div>
+        <div class="side-section">
+          <label class="eps-label" data-i18n-title="epsilon.title" title="贝塞尔拟合误差容限 ε (px)：转折角 >40° 处锁定刚性尖角，平滑子段 Schneider 最小二乘拟合误差不超过 ε。调整后重新点击「一键转贝塞尔」生效"><span data-i18n="epsilon.label">拟合误差ε:</span>
+            <input type="number" id="epsilon-input" value="2.0" min="0.5" max="10" step="0.1" />
+          </label>
+          <button id="btn-bezier" class="btn" data-i18n="btn.bezier" data-i18n-title="btn.bezier.title" title="Phase 5 一键转贝塞尔：角点检测（转折角>40°锁定刚性尖角）+ Schneider 最小二乘拟合 + 1D RDP 宽度手柄抽稀，全图执行、可撤销（Ctrl+Z）">一键转贝塞尔</button>
+          <button id="btn-export" class="btn primary" data-i18n="btn.export" data-i18n-title="btn.export.title" title="Phase 6 导出标准SVG：mm 物理尺寸（1in=25.4mm=96px 严格换算）+ 包络填充轮廓 + Inkscape PowerStroke 双轨制 + data-topo 无损元数据；导出后可再次导入继续编辑中心线与粗细">导出标准SVG</button>
+        </div>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title" data-i18n="side.group.history">编辑历史</div>
+        <div class="side-section">
+          <div class="hist-row">
+            <button id="btn-undo" class="btn ghost icon-btn" type="button" disabled title="撤销（Ctrl+Z）" data-i18n-title="btn.undo.title" aria-label="撤销">
+              <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M 8 5 L 4 9 L 8 13" />
+                <path d="M 4 9 H 15 A 5 5 0 0 1 15 19 H 11" />
+              </svg>
+            </button>
+            <button id="btn-redo" class="btn ghost icon-btn" type="button" disabled title="重做（Ctrl+Shift+Z / Ctrl+Y）" data-i18n-title="btn.redo.title" aria-label="重做">
+              <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M 16 5 L 20 9 L 16 13" />
+                <path d="M 20 9 H 9 A 5 5 0 0 0 9 19 H 13" />
+              </svg>
+            </button>
+            <button id="btn-clear-all" class="btn ghost icon-btn" type="button" title="清空图中全部线条（可撤销：Ctrl+Z）" data-i18n-title="btn.clearAll.title" aria-label="清空全部">
+              <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <path d="M 9 6 V 4 A 1 1 0 0 1 10 3 H 14 A 1 1 0 0 1 15 4 V 6" />
+                <path d="M 6 6 V 19 A 2 2 0 0 0 8 21 H 16 A 2 2 0 0 0 18 19 V 6" />
+                <line x1="10" y1="10" x2="10" y2="17" />
+                <line x1="14" y1="10" x2="14" y2="17" />
+              </svg>
+            </button>
+          </div>
+          <button id="btn-history-toggle" class="btn ghost hist-toggle" type="button" aria-expanded="false" data-i18n-title="history.menu.title" title="展开/收起全部历史记录；点击某一项可直接跳转到该历史状态（从该位置继续编辑会清除其后的历史）">
+            <span class="hist-arrow" aria-hidden="true">▶</span>
+            <span data-i18n="history.menu">历史记录</span>
+          </button>
+          <div id="history-list" class="history-list" hidden></div>
+        </div>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title" data-i18n="side.group.ui">界面</div>
+        <div class="side-section">
+          <label class="lang-label" title="界面语言 / Language">
+            <select id="lang-select">
+              <option value="auto" data-i18n="lang.auto">跟随系统</option>
+              <option value="zh-CN" data-i18n="lang.zh">简体中文</option>
+              <option value="en-US" data-i18n="lang.en">English</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="side-group side-group-bottom">
+        <div class="side-group-title" data-i18n="side.group.file">文件与图像</div>
+        <div class="side-section">
+          <label class="btn" for="file-input" data-i18n="btn.import" data-i18n-title="btn.import.title" title="导入黑白线稿（PNG / JPG / BMP / 本软件导出的 SVG）；也可直接拖拽图片到画布">导入黑白线稿</label>
+          <input type="file" id="file-input" accept="image/*,.svg,image/svg+xml" hidden />
+          <label class="dpi-label" data-i18n-title="dpi.title" title="原图 DPI：物理尺寸（mm）与宽度 px/mm 换算基准"><span data-i18n="dpi.label">原图DPI:</span>
+            <input type="number" id="dpi-input" value="300" min="72" max="2400" step="1" />
+          </label>
+          <span id="size-badge" class="badge">尺寸: -- mm × -- mm</span>
+          <button id="btn-clear-draft" class="btn ghost" data-i18n="btn.clearDraft" data-i18n-title="btn.clearDraft.title" title="清除浏览器 IndexedDB 中的草稿缓存（图数据/底图/DPI）。新导入图片会自动覆盖草稿，页面刷新后自动恢复上次草稿">清除草稿</button>
+          <button id="btn-save-project" class="btn" data-i18n="btn.saveProject" data-i18n-title="btn.saveProject.title" title="把当前工作保存为 .lvc 项目文件：内含导入的原始线稿底图、完整工作记录 JSON（拓扑图/贝塞尔/宽度手柄/DPI）与全部编辑历史记录（撤销/重做）">保存项目</button>
+          <label class="btn" for="project-input" data-i18n="btn.openProject" data-i18n-title="btn.openProject.title" title="打开本软件保存的 .lvc 项目文件：恢复原始线稿底图、完整工作记录与全部历史记录">打开项目</label>
+          <input type="file" id="project-input" accept=".lvc" hidden />
+        </div>
+      </div>
+    </aside>
+    <!-- Right column: top context menu bar (switches with the current tool) + canvas -->
+    <div class="main-col">
+      <header id="ctx-bar" class="ctx-bar">
+        <span id="ctx-tool-name" class="ctx-tool-name">引导寻路</span>
+        <div id="ctx-guided" class="ctx-group">
+          <button id="btn-clear-line" class="btn ghost" data-i18n="btn.clearLine" data-i18n-title="btn.clearLine.title" title="清空当前引导线（快捷键 Delete / Backspace，再按一次结束当前线）">清空当前线</button>
+          <button id="btn-grow" class="btn" title="Phase 3：Worker 后台自动提取——细化骨架、端点/交叉点识别、脊线步进生长、交叉分线、闭环自动闭合；再次点击可重新提取（保留手工引导线）">自动生长拓扑</button>
+          <label class="step-field" data-i18n-title="guidedStep.title" title="引导寻路输出点采样间距（px，越大点越稀）"><span data-i18n="guidedStep.label">寻路步长(px):</span>
+            <input type="number" id="guided-step-input" value="1" min="1" max="16" step="0.5" />
+          </label>
+          <label class="step-field" data-i18n-title="autoStep.title" title="自动生长拓扑脊线步进最小步长（px）"><span data-i18n="autoStep.label">生长步长(px):</span>
+            <input type="number" id="auto-step-input" value="1.5" min="0.5" max="16" step="0.5" />
+          </label>
+        </div>
+        <div id="ctx-select" class="ctx-group" hidden>
+          <button id="btn-split" class="btn ghost" disabled data-i18n="btn.split" data-i18n-title="btn.split.title" title="拆分边：点击进入拆分模式（光标变为剪刀），点击边在落点处一分为二；右键或 Esc 退出（Ctrl+Z 撤销）">拆分</button>
+          <button id="btn-add-anchor" class="btn ghost" disabled title="添加锚点：点击进入加点模式（光标变为加点图标），点击贝塞尔边在最近处插入锚点；右键或 Esc 退出（Ctrl+Z 撤销）">添加锚点</button>
+          <button id="btn-remove-anchor" class="btn ghost" disabled title="删除锚点：点击进入删点模式（光标变为删点图标），点击锚点或贝塞尔边删除最近锚点；右键或 Esc 退出（Ctrl+Z 撤销）">删除锚点</button>
+          <button id="btn-handle-align" class="btn ghost" disabled title="锚点手柄类型：自由（两侧角度长度各自独立）↔ 角度对齐（两侧长度独立、角度共线联动，拖动一侧另一侧随动旋转）">手柄：自由</button>
+          <label class="layer-chk" title="已开启：拖动锚点自动吸附线稿中心线滑移（利用距离场脊线）"><input type="checkbox" id="anchor-snap" checked /><span data-i18n="anchorSnap.label">锚点吸附线稿</span></label>
+          <button id="btn-dissolve" class="btn ghost" disabled data-i18n="btn.dissolve" data-i18n-title="btn.dissolve.title" title="打散选中的节点连接：每条关联边获得独立端点（快捷键 X）">打散</button>
+          <button id="btn-merge" class="btn ghost" disabled data-i18n="btn.merge" data-i18n-title="btn.merge.title" title="合并线：多选（Shift+点击）两条及以上共端点相连的边合并为一条（快捷键 M）；贝塞尔边合并保留贝塞尔曲线；共享点为度 ≥3 交叉点且两边近似对向时即跨交叉口穿透合并">合并线</button>
+          <button id="btn-merge-endpoints" class="btn ghost" disabled data-i18n="btn.mergeEndpoints" data-i18n-title="btn.mergeEndpoints.title" title="合并端点：选中 2 个端点节点时合并为中点单节点（关联边数 ≥3 转交叉点；同一条开放边的首尾合并成闭环）；仅选中 1 个端点时自动合并屏幕约 30px 内最近的端点（Shift+点击节点可多选）（Ctrl+Z 撤销）">合并端点</button>
+          <button id="btn-merge-points" class="btn ghost" disabled data-i18n="btn.mergePoints" data-i18n-title="btn.mergePoints.title" title="合并点：多选（Shift+点击锚点）后把多个贝塞尔锚点合并到同一点（取所选中点/质心）；端点锚点合并同时统一拓扑节点，同一条开放边首尾合并自动成环（Ctrl+Z 撤销）">合并点</button>
+          <button id="btn-refit-bezier" class="btn ghost" data-i18n="btn.refitBezier" data-i18n-title="btn.refitBezier.title" title="优化贝塞尔：自动调整选中（无选择时全部）贝塞尔边的控制手柄，使其进一步贴合原始中心线；锚点位置不变、保持 G1 平滑、可 Ctrl+Z 撤销">优化贝塞尔</button>
+          <button id="btn-smart-crosses" class="btn ghost" data-i18n="btn.smartCrosses" data-i18n-title="btn.smartCrosses.title" title="智能整理十字交叉：对全图度 4 交叉点按切线最接近 180° 且线宽最接近自动两两贯通合并">智能整理十字交叉</button>
+          <button id="btn-delete-selection" class="btn ghost" disabled data-i18n="btn.deleteSelection" data-i18n-title="btn.deleteSelection.title" title="删除选中的边/节点（快捷键 Delete / Backspace；删除节点时连同其关联边，可撤销 Ctrl+Z）">删除选中</button>
+          <span class="ctx-hint" data-i18n="hint.select">拆分/加点/删点：点按钮进入模式（光标切换），右键或 Esc 退出 · Ctrl+点击线加锚点 · Ctrl+Shift+点击删锚点 · 拖动锚点滑移 · 拖动蓝色控制手柄（自动防交叉钳制）· 角度对齐锚点手柄为绿色（拖动一侧另一侧随动）</span>
+        </div>
+        <div id="ctx-width" class="ctx-group" hidden>
+          <span class="wv-label" data-i18n="wv.label" data-i18n-title="wv.label.title" title="选中宽度手柄后在此填写数值：px 为图像像素宽度（1 位小数），mm 为物理毫米（2 位小数，按原图 DPI 换算）；多选时数值对所有选中点生效；输入即时预览，回车/失焦提交为一条可撤销命令">宽度点数值</span>
+          <label class="wv-field"><span data-i18n="wv.px">宽度(px)</span>
+            <input type="number" id="width-px-input" step="0.1" disabled placeholder="--" />
+          </label>
+          <label class="wv-field"><span data-i18n="wv.mm">宽度(mm)</span>
+            <input type="number" id="width-mm-input" step="0.01" min="0" disabled placeholder="--" />
+          </label>
+          <button id="btn-width-auto" class="btn ghost" disabled data-i18n="btn.widthAuto" data-i18n-title="btn.widthAuto.title" title="自动测量线宽：对当前选中的每个宽度手柄（可多选）逐个按圆半径步进测量原图墨线宽度并回填（Ctrl+Z 撤销）">自动</button>
+          <button id="btn-width-uniform" class="btn ghost" disabled data-i18n="btn.widthUniform" data-i18n-title="btn.widthUniform.title" title="全线均宽：为当前选中的线设置统一线宽，点击弹出浮动框输入宽度（可选 px/mm），确认后该线所有宽度控制器都使用此宽度（Ctrl+Z 撤销）">全线均宽</button>
+          <span class="ctx-hint" data-i18n="hint.width">单击手柄选中 · Shift/Ctrl+单击多选 · 双击边插入 · 双击手柄输入数值（Tab 切换 px/mm，Shift+双击删除）</span>
+        </div>
+        <div id="ctx-none" class="ctx-group" hidden>
+          <span class="ctx-hint" data-i18n="hint.none">在左侧选择一个工具开始编辑</span>
+        </div>
+      </header>
+      <main class="workspace" id="workspace">
+        <canvas id="stage-canvas"></canvas>
+        <div id="mode-hint" class="mode-hint" hidden></div>
+        <div id="toast" class="toast" hidden></div>
+        <div id="status-bar" class="status-bar" data-i18n="status.ready">就绪 - 请导入黑白线稿</div>
+        <div id="canvas-float-tools" class="canvas-float-tools">
+          <div class="canvas-float-panel">
+            <div class="canvas-float-buttons">
+              <button id="btn-fit" class="btn canvas-float-btn" type="button" data-i18n="btn.fit" data-i18n-title="btn.fit.title" title="重置视图并适配窗口">适配视图</button>
+              <button id="btn-canvas-mode" class="canvas-mode-btn canvas-float-btn" type="button" title="切换到矢量稿模式：白底黑图纯最终矢量图（隐藏底图、节点、手柄等全部编辑覆盖层）">绘制模式</button>
+            </div>
+            <div class="canvas-float-layers">
+              <label class="layer-chk" data-i18n-title="layer.base.title" title="显示/隐藏底图"><input type="checkbox" id="layer-base" checked /><span data-i18n="layer.base">底图</span></label>
+              <label class="layer-chk" data-i18n-title="layer.envelope.title" title="显示/隐藏宽度包络填充（真实粗细）"><input type="checkbox" id="layer-envelope" checked /><span data-i18n="layer.envelope">包络</span></label>
+              <label class="layer-chk" data-i18n-title="layer.nodes.title" title="显示/隐藏节点标记"><input type="checkbox" id="layer-nodes" checked /><span data-i18n="layer.nodes">节点</span></label>
+            </div>
+        <div class="canvas-float-zoom">
+          <button id="btn-zoom-100" class="btn canvas-float-btn" type="button" data-i18n="zoom.100" data-i18n-title="zoom.100.title" title="缩放到 100%（1 图像像素 = 1 屏幕像素）">100%</button>
+          <label class="zoom-field" data-i18n-title="zoom.input.title" title="填写缩放百分比（2–25600），回车或失焦生效；滚轮缩放后会同步显示当前百分比">
+            <input type="number" id="zoom-percent-input" value="100" min="2" max="25600" step="1" />
+            <span class="zoom-unit">%</span>
+          </label>
+        </div>
+        <div class="canvas-float-minimap">
+          <button id="btn-minimap-toggle" class="btn ghost hist-toggle" type="button" aria-expanded="false" data-i18n-title="minimap.toggle.title" title="展开/收起小地图：显示整幅内容与当前视口，点击或拖动小地图可移动视图">
+            <span class="hist-arrow" aria-hidden="true">▶</span>
+            <span data-i18n="minimap.toggle">小地图</span>
+          </button>
+          <div id="minimap-wrap" class="minimap-wrap" hidden>
+            <canvas id="minimap-canvas" class="minimap-canvas" width="200" height="140"></canvas>
+          </div>
+        </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -41,6 +41,10 @@
       {
         "name": "Frame Sheet Packer",
         "path": "functions/image-tools/frame-sheet-packer"
+      },
+      {
+        "name": "Lineart to Vector",
+        "path": "functions/image-tools/line-vectorizer"
       }
     ]
   },
