@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="app.title">线稿矢量提取工作台</title>
-  <script type="module" crossorigin src="./assets/index-sWkgDB2Y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-OgNYS_zQ.css">
+  <script type="module" crossorigin src="./assets/index-CvWc4qW-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BhRjL1Uv.css">
 </head>
 <body>
   <div id="app">
@@ -15,16 +15,17 @@
       <div class="side-group">
         <div class="side-group-title" data-i18n="side.group.mode">编辑模式</div>
         <div class="side-section">
-          <button id="btn-astar" class="btn mode-btn active" data-i18n="tool.guided" data-i18n-title="tool.guided.title" title="引导寻路模式（默认开启）：左键落点吸附画线，右键/Esc 结束当前线，Delete 清空当前线；快捷键 1">引导寻路</button>
-          <button id="btn-select" class="btn mode-btn" data-i18n="tool.select" data-i18n-title="tool.select.title" title="选择编辑模式：点选边/节点（Shift 多选边/节点），X 打散节点，M 合并两边，Esc 取消选择；快捷键 2">选择编辑</button>
-          <button id="btn-width" class="btn mode-btn" data-i18n="tool.width" data-i18n-title="tool.width.title" title="宽度编辑模式（F6 局部可控变宽）：点击边选中并显示宽度手柄，拖拽手柄实时变宽/变窄（整段拖拽为一条可撤销命令），单击手柄选中后可在顶部填写 px/mm 数值，Shift+单击多选手柄后可批量设置宽度或批量自动测量，双击边插入手柄，双击手柄直接输入数值（Tab 切换 px/mm；Shift+双击删除）（Ctrl+Z 撤销），Esc 取消；快捷键 3">宽度编辑</button>
+          <button id="btn-astar" class="btn mode-btn active" data-i18n="tool.guided" data-i18n-title="tool.guided.title" title="引导寻路模式（默认开启）：左键落点吸附画线，右键/Esc 结束当前线，Delete 清空当前线；点击已有线条端点后继续寻路会并入该线条，依次点击两个端点则连接并合并为同一条线；快捷键 1">引导寻路</button>
+          <button id="btn-grow-mode" class="btn mode-btn" data-i18n="tool.grow" data-i18n-title="tool.grow.title" title="生长模式：点击线稿上的一点，沿两侧按梯度（距离场脊线）自动生长，直到无法继续；遇到岔路时在生长点弹出箭头提示选择方向（同时出现多个岔路弹出多组提示）；碰到已有线条或线端即终止；到达终点后重新用引导寻路生成干净的最终走线；点击已有线条的端点则从该端点继续生长并并入原线条（不新增独立线）。子工具：点选生长 / 自动生长拓扑；快捷键 2">生长</button>
+          <button id="btn-select" class="btn mode-btn" data-i18n="tool.select" data-i18n-title="tool.select.title" title="选择编辑模式：点选边/节点（Shift 多选边/节点），X 打散节点，M 合并两边，Esc 取消选择；快捷键 3">选择编辑</button>
+          <button id="btn-width" class="btn mode-btn" data-i18n="tool.width" data-i18n-title="tool.width.title" title="宽度编辑模式（F6 局部可控变宽）：点击边选中并显示宽度手柄，拖拽手柄实时变宽/变窄（整段拖拽为一条可撤销命令），单击手柄选中后可在顶部填写 px/mm 数值，Shift+单击多选手柄后可批量设置宽度或批量自动测量，双击边插入手柄，双击手柄直接输入数值（Tab 切换 px/mm；Shift+双击删除）（Ctrl+Z 撤销），Esc 取消；快捷键 4">宽度编辑</button>
         </div>
       </div>
       <div class="side-group">
         <div class="side-group-title" data-i18n="side.group.vector">矢量化</div>
         <div class="side-section">
-          <label class="eps-label" data-i18n-title="epsilon.title" title="贝塞尔拟合误差容限 ε (px)：转折角 >40° 处锁定刚性尖角，平滑子段 Schneider 最小二乘拟合误差不超过 ε。调整后重新点击「一键转贝塞尔」生效"><span data-i18n="epsilon.label">拟合误差ε:</span>
-            <input type="number" id="epsilon-input" value="2.0" min="0.5" max="10" step="0.1" />
+          <label class="eps-label" data-i18n-title="epsilon.title" title="贝塞尔拟合误差上限 ε (px，0.3–3.0，默认 1.0)：作为全局最大允许误差，内部按每条子段的局部线宽自动收紧（细线约 0.35px、粗线至多 1.2px，ε>1.2 时允许更粗简化）；小于 ε 的波浪与微结构以 G1 软锚点保留。调整后重新点击「一键转贝塞尔」生效"><span data-i18n="epsilon.label">拟合误差ε:</span>
+            <input type="number" id="epsilon-input" value="1.0" min="0.3" max="3.0" step="0.1" />
           </label>
           <button id="btn-bezier" class="btn" data-i18n="btn.bezier" data-i18n-title="btn.bezier.title" title="Phase 5 一键转贝塞尔：角点检测（转折角>40°锁定刚性尖角）+ Schneider 最小二乘拟合 + 1D RDP 宽度手柄抽稀，全图执行、可撤销（Ctrl+Z）">一键转贝塞尔</button>
           <button id="btn-export" class="btn primary" data-i18n="btn.export" data-i18n-title="btn.export.title" title="Phase 6 导出标准SVG：mm 物理尺寸（1in=25.4mm=96px 严格换算）+ 包络填充轮廓 + Inkscape PowerStroke 双轨制 + data-topo 无损元数据；导出后可再次导入继续编辑中心线与粗细">导出标准SVG</button>
@@ -46,7 +47,7 @@
                 <path d="M 20 9 H 9 A 5 5 0 0 0 9 19 H 13" />
               </svg>
             </button>
-            <button id="btn-clear-all" class="btn ghost icon-btn" type="button" title="清空图中全部线条（可撤销：Ctrl+Z）" data-i18n-title="btn.clearAll.title" aria-label="清空全部">
+            <button id="btn-clear-history" class="btn ghost icon-btn" type="button" disabled title="清除全部编辑历史记录（不可撤销，当前线条保持不变）" data-i18n-title="btn.clearHistory.title" aria-label="清空全部历史">
               <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="4" y1="6" x2="20" y2="6" />
                 <path d="M 9 6 V 4 A 1 1 0 0 1 10 3 H 14 A 1 1 0 0 1 15 4 V 6" />
@@ -90,6 +91,12 @@
           <input type="file" id="project-input" accept=".lvc" hidden />
         </div>
       </div>
+      <div class="side-group side-group-clear">
+        <div class="side-group-title" data-i18n="side.group.clear">清空</div>
+        <div class="side-section">
+          <button id="btn-clear-all" class="btn ghost" type="button" data-i18n="btn.clearAll" data-i18n-title="btn.clearAll.title" title="清空图中全部线条（可撤销：Ctrl+Z）">清空全部线条</button>
+        </div>
+      </div>
     </aside>
     <!-- Right column: top context menu bar (switches with the current tool) + canvas -->
     <div class="main-col">
@@ -97,13 +104,17 @@
         <span id="ctx-tool-name" class="ctx-tool-name">引导寻路</span>
         <div id="ctx-guided" class="ctx-group">
           <button id="btn-clear-line" class="btn ghost" data-i18n="btn.clearLine" data-i18n-title="btn.clearLine.title" title="清空当前引导线（快捷键 Delete / Backspace，再按一次结束当前线）">清空当前线</button>
-          <button id="btn-grow" class="btn" title="Phase 3：Worker 后台自动提取——细化骨架、端点/交叉点识别、脊线步进生长、交叉分线、闭环自动闭合；再次点击可重新提取（保留手工引导线）">自动生长拓扑</button>
           <label class="step-field" data-i18n-title="guidedStep.title" title="引导寻路输出点采样间距（px，越大点越稀）"><span data-i18n="guidedStep.label">寻路步长(px):</span>
             <input type="number" id="guided-step-input" value="1" min="1" max="16" step="0.5" />
           </label>
+        </div>
+        <div id="ctx-grow" class="ctx-group" hidden>
+          <button id="btn-grow-point" class="btn ghost active" type="button" data-i18n="btn.growPoint" data-i18n-title="btn.growPoint.title" title="点选生长子工具：在画布上点击线稿任意一点，自动沿两侧生长；遇到岔路弹出方向箭头，碰到已有线条或线端终止，结束后用引导寻路生成最终走线">点选生长</button>
+          <button id="btn-grow" class="btn" type="button" data-i18n="tool.autoGrow" data-i18n-title="tool.autoGrow.title" title="Phase 3：Worker 后台自动提取——细化骨架、端点/交叉点识别、脊线步进生长、交叉分线、闭环自动闭合；再次点击可重新提取（保留手工引导线）">自动生长拓扑</button>
           <label class="step-field" data-i18n-title="autoStep.title" title="自动生长拓扑脊线步进最小步长（px）"><span data-i18n="autoStep.label">生长步长(px):</span>
             <input type="number" id="auto-step-input" value="1.5" min="0.5" max="16" step="0.5" />
           </label>
+          <span class="ctx-hint" data-i18n="hint.grow">点选生长：点击线稿上一点沿两侧生长 · 岔路处点击画布上的箭头或下方按钮选择方向（「到此结束」让该分支终止）· 按 Enter 直接完成本次生长 · 碰到已有线条/线端即停止 · 右键或 Esc 取消生长 · 生长结束自动重新寻路生成最终线</span>
         </div>
         <div id="ctx-select" class="ctx-group" hidden>
           <button id="btn-split" class="btn ghost" disabled data-i18n="btn.split" data-i18n-title="btn.split.title" title="拆分边：点击进入拆分模式（光标变为剪刀），点击边在落点处一分为二；右键或 Esc 退出（Ctrl+Z 撤销）">拆分</button>
@@ -140,6 +151,11 @@
         <canvas id="stage-canvas"></canvas>
         <div id="mode-hint" class="mode-hint" hidden></div>
         <div id="toast" class="toast" hidden></div>
+        <div id="grow-prompt" class="grow-prompt" hidden>
+          <div class="grow-prompt-title" data-i18n="grow.prompt.title">遇到岔路：请选择生长方向</div>
+          <div id="grow-prompt-groups" class="grow-prompt-groups"></div>
+          <div class="grow-prompt-hint" data-i18n="grow.prompt.enterHint">按 Enter 直接完成本次生长</div>
+        </div>
         <div id="status-bar" class="status-bar" data-i18n="status.ready">就绪 - 请导入黑白线稿</div>
         <div id="canvas-float-tools" class="canvas-float-tools">
           <div class="canvas-float-panel">
