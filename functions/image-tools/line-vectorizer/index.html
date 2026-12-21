@@ -4,11 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="app.title">线稿矢量提取工作台</title>
-  <script type="module" crossorigin src="./assets/index-CvWc4qW-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BhRjL1Uv.css">
+  <script type="module" crossorigin src="./assets/index-Dwd34Rbv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CCT-sW9b.css">
 </head>
 <body>
   <div id="app">
+    <!-- e52: top project name bar — current project name + rename (click name or pencil icon to edit) -->
+    <div id="project-bar" class="project-bar">
+      <span id="project-name" class="project-name" role="button" tabindex="0" title="当前项目名称——点击可修改项目名" data-i18n-title="project.name.title">未命名项目</span>
+      <button id="btn-project-edit" class="btn ghost icon-btn project-edit-btn" type="button" title="修改项目名称" data-i18n-title="project.edit.title" aria-label="修改项目名称">
+        <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M 4 20 L 5 15 L 15 5 A 2.83 2.83 0 0 1 19 9 L 9 19 Z" />
+          <line x1="12" y1="8" x2="16" y2="12" />
+        </svg>
+      </button>
+      <input id="project-name-input" class="project-name-input" type="text" maxlength="80" autocomplete="off" spellcheck="false" hidden />
+    </div>
+    <div id="app-body" class="app-body">
     <!-- Requirement 8: left vertical toolbar grouped by tool nature (title + 6 groups) -->
     <aside id="side-bar" class="side-bar">
       <div class="side-title" data-i18n="side.title">工具</div>
@@ -67,7 +79,7 @@
       <div class="side-group">
         <div class="side-group-title" data-i18n="side.group.ui">界面</div>
         <div class="side-section">
-          <label class="lang-label" title="界面语言 / Language">
+          <label class="lang-label" title="界面语言 / Language" data-i18n-title="lang.title">
             <select id="lang-select">
               <option value="auto" data-i18n="lang.auto">跟随系统</option>
               <option value="zh-CN" data-i18n="lang.zh">简体中文</option>
@@ -86,6 +98,7 @@
           </label>
           <span id="size-badge" class="badge">尺寸: -- mm × -- mm</span>
           <button id="btn-clear-draft" class="btn ghost" data-i18n="btn.clearDraft" data-i18n-title="btn.clearDraft.title" title="清除浏览器 IndexedDB 中的草稿缓存（图数据/底图/DPI）。新导入图片会自动覆盖草稿，页面刷新后自动恢复上次草稿">清除草稿</button>
+          <button id="btn-new-project" class="btn" type="button" data-i18n="btn.newProject" data-i18n-title="btn.newProject.title" title="新建项目：清空当前画布、图像与编辑历史，创建一个全新的空白项目">新建项目</button>
           <button id="btn-save-project" class="btn" data-i18n="btn.saveProject" data-i18n-title="btn.saveProject.title" title="把当前工作保存为 .lvc 项目文件：内含导入的原始线稿底图、完整工作记录 JSON（拓扑图/贝塞尔/宽度手柄/DPI）与全部编辑历史记录（撤销/重做）">保存项目</button>
           <label class="btn" for="project-input" data-i18n="btn.openProject" data-i18n-title="btn.openProject.title" title="打开本软件保存的 .lvc 项目文件：恢复原始线稿底图、完整工作记录与全部历史记录">打开项目</label>
           <input type="file" id="project-input" accept=".lvc" hidden />
@@ -118,10 +131,10 @@
         </div>
         <div id="ctx-select" class="ctx-group" hidden>
           <button id="btn-split" class="btn ghost" disabled data-i18n="btn.split" data-i18n-title="btn.split.title" title="拆分边：点击进入拆分模式（光标变为剪刀），点击边在落点处一分为二；右键或 Esc 退出（Ctrl+Z 撤销）">拆分</button>
-          <button id="btn-add-anchor" class="btn ghost" disabled title="添加锚点：点击进入加点模式（光标变为加点图标），点击贝塞尔边在最近处插入锚点；右键或 Esc 退出（Ctrl+Z 撤销）">添加锚点</button>
-          <button id="btn-remove-anchor" class="btn ghost" disabled title="删除锚点：点击进入删点模式（光标变为删点图标），点击锚点或贝塞尔边删除最近锚点；右键或 Esc 退出（Ctrl+Z 撤销）">删除锚点</button>
+          <button id="btn-add-anchor" class="btn ghost" disabled data-i18n="btn.addAnchor" data-i18n-title="btn.addAnchor.title" title="添加锚点：点击进入加点模式（光标变为加点图标），点击贝塞尔边在最近处插入锚点；右键或 Esc 退出（Ctrl+Z 撤销）">添加锚点</button>
+          <button id="btn-remove-anchor" class="btn ghost" disabled data-i18n="btn.removeAnchor" data-i18n-title="btn.removeAnchor.title" title="删除锚点：点击进入删点模式（光标变为删点图标），点击锚点或贝塞尔边删除最近锚点；右键或 Esc 退出（Ctrl+Z 撤销）">删除锚点</button>
           <button id="btn-handle-align" class="btn ghost" disabled title="锚点手柄类型：自由（两侧角度长度各自独立）↔ 角度对齐（两侧长度独立、角度共线联动，拖动一侧另一侧随动旋转）">手柄：自由</button>
-          <label class="layer-chk" title="已开启：拖动锚点自动吸附线稿中心线滑移（利用距离场脊线）"><input type="checkbox" id="anchor-snap" checked /><span data-i18n="anchorSnap.label">锚点吸附线稿</span></label>
+          <button id="btn-snap-mode" class="btn ghost active" type="button" title="吸附模式（默认开启）：开启时拖动锚点会自动吸附到线稿中心线沿线滑移；关闭后拖动完全跟随鼠标，不再自动吸附到线条上，可自由拖动" aria-pressed="true">吸附模式：开</button>
           <button id="btn-dissolve" class="btn ghost" disabled data-i18n="btn.dissolve" data-i18n-title="btn.dissolve.title" title="打散选中的节点连接：每条关联边获得独立端点（快捷键 X）">打散</button>
           <button id="btn-merge" class="btn ghost" disabled data-i18n="btn.merge" data-i18n-title="btn.merge.title" title="合并线：多选（Shift+点击）两条及以上共端点相连的边合并为一条（快捷键 M）；贝塞尔边合并保留贝塞尔曲线；共享点为度 ≥3 交叉点且两边近似对向时即跨交叉口穿透合并">合并线</button>
           <button id="btn-merge-endpoints" class="btn ghost" disabled data-i18n="btn.mergeEndpoints" data-i18n-title="btn.mergeEndpoints.title" title="合并端点：选中 2 个端点节点时合并为中点单节点（关联边数 ≥3 转交叉点；同一条开放边的首尾合并成闭环）；仅选中 1 个端点时自动合并屏幕约 30px 内最近的端点（Shift+点击节点可多选）（Ctrl+Z 撤销）">合并端点</button>
@@ -141,6 +154,7 @@
           </label>
           <button id="btn-width-auto" class="btn ghost" disabled data-i18n="btn.widthAuto" data-i18n-title="btn.widthAuto.title" title="自动测量线宽：对当前选中的每个宽度手柄（可多选）逐个按圆半径步进测量原图墨线宽度并回填（Ctrl+Z 撤销）">自动</button>
           <button id="btn-width-uniform" class="btn ghost" disabled data-i18n="btn.widthUniform" data-i18n-title="btn.widthUniform.title" title="全线均宽：为当前选中的线设置统一线宽，点击弹出浮动框输入宽度（可选 px/mm），确认后该线所有宽度控制器都使用此宽度（Ctrl+Z 撤销）">全线均宽</button>
+          <button id="btn-width-scale" class="btn ghost" disabled data-i18n="btn.widthScale" data-i18n-title="btn.widthScale.title" title="宽度缩放：对图中所有线条的所有宽度控制点按比例统一缩放宽度，点击弹出浮动框输入缩放比例（如 0.8 缩小 20%、1.5 放大 50%），确认后全部生效（Ctrl+Z 撤销）">宽度缩放</button>
           <span class="ctx-hint" data-i18n="hint.width">单击手柄选中 · Shift/Ctrl+单击多选 · 双击边插入 · 双击手柄输入数值（Tab 切换 px/mm，Shift+双击删除）</span>
         </div>
         <div id="ctx-none" class="ctx-group" hidden>
@@ -187,6 +201,7 @@
           </div>
         </div>
       </main>
+    </div>
     </div>
   </div>
 </body>
