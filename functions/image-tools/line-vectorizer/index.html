@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="app.title">线稿矢量提取工作台</title>
-  <script type="module" crossorigin src="./assets/index-BpPWyhXM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-96qKsBGb.css">
+  <script type="module" crossorigin src="./assets/index-Csd48LJM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-MGX0T7pb.css">
 </head>
 <body>
   <div id="app">
@@ -172,6 +172,14 @@
       </header>
       <main class="workspace" id="workspace">
         <canvas id="stage-canvas"></canvas>
+        <!-- layer groups floating panel on the right: add/delete groups, click to activate, double-click name to rename -->
+        <div id="layer-panel" class="layer-panel" data-i18n-title="layer.title" title="图层组">
+          <div class="layer-panel-head">
+            <span class="layer-panel-title" data-i18n="layer.title">图层组</span>
+            <button id="btn-layer-add" class="btn ghost layer-add-btn" type="button" data-i18n-title="layer.add.title" aria-label="新建层组" title="新建层组">+</button>
+          </div>
+          <ul id="layer-list" class="layer-list"></ul>
+        </div>
         <div id="mode-hint" class="mode-hint" hidden></div>
         <div id="toast" class="toast" hidden></div>
         <div id="grow-prompt" class="grow-prompt" hidden>
