@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="app.title">线稿矢量提取工作台</title>
-  <script type="module" crossorigin src="./assets/index-KFrJ7z_v.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-MGX0T7pb.css">
+  <script type="module" crossorigin src="./assets/index-Be_kcdZt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BLmo7OqH.css">
 </head>
 <body>
   <div id="app">
@@ -41,6 +41,14 @@
           </label>
           <button id="btn-bezier" class="btn" data-i18n="btn.bezier" data-i18n-title="btn.bezier.title" title="Phase 5 一键转贝塞尔：角点检测（转折角>40°锁定刚性尖角）+ Schneider 最小二乘拟合 + 1D RDP 宽度手柄抽稀，全图执行、可撤销（Ctrl+Z）">一键转贝塞尔</button>
           <button id="btn-export" class="btn primary" data-i18n="btn.export" data-i18n-title="btn.export.title" title="Phase 6 导出标准SVG：mm 物理尺寸（1in=25.4mm=96px 严格换算）+ 包络填充轮廓 + Inkscape PowerStroke 双轨制 + data-topo 无损元数据；导出后可再次导入继续编辑中心线与粗细">导出标准SVG</button>
+          <div class="export-res-field">
+            <span class="export-res-label" data-i18n="export.res.label" data-i18n-title="export.res.title" title="导出 SVG 的像素分辨率（宽 × 高，默认 1024×1024）：写入 SVG 根节点的 width/height，内部物理坐标（viewBox）保持不变">导出分辨率:</span>
+            <div class="export-res-row">
+              <input type="number" id="export-width-input" value="1024" min="16" max="16384" step="1" data-i18n-title="export.res.width.title" title="导出 SVG 宽度（像素，16–16384）" />
+              <span class="export-res-x" aria-hidden="true">×</span>
+              <input type="number" id="export-height-input" value="1024" min="16" max="16384" step="1" data-i18n-title="export.res.height.title" title="导出 SVG 高度（像素，16–16384）" />
+            </div>
+          </div>
         </div>
       </div>
       <div class="side-group">
